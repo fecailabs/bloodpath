@@ -1,0 +1,6 @@
+#!/usr/bin/env lua5.4
+local scriptPath = arg and arg[0] or "bin/bloodpath"
+local scriptDir = scriptPath:match("(.*/)") or "./"
+package.path = scriptDir .. "../lib/?.lua;" .. scriptDir .. "?.lua;" .. package.path
+local cli = require("cli")
+os.exit(cli.run(arg))
